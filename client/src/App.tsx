@@ -4,8 +4,7 @@ import { Toaster } from "./components/ui/toaster"
 import { AuthProvider } from "./contexts/AuthContext"
 import { Login } from "./pages/Login"
 import { Register } from "./pages/Register"
-import { ProtectedRoute } from "./components/ProtectedRoute"
-import { Layout } from "./components/Layout"
+import { Dashboard } from "./pages/Dashboard"
 import { BlankPage } from "./pages/BlankPage"
 
 function App() {
@@ -14,9 +13,9 @@ function App() {
     <ThemeProvider defaultTheme="light" storageKey="ui-theme">
       <Router>
         <Routes>
+          <Route path="/" element={<Dashboard />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/" element={<ProtectedRoute> <Layout /> </ProtectedRoute>} />
           <Route path="*" element={<BlankPage />} />
         </Routes>
       </Router>
