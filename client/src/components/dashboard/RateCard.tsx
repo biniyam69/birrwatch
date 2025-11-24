@@ -1,5 +1,8 @@
-import { ArrowUpIcon, ArrowDownIcon } from 'lucide-react';
+import React from 'react';
+import { Banknote, TrendingUp, TrendingDown } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { InfoTooltip } from './InfoTooltip';
+import { TrendIndicator } from './TrendIndicator';
 import { cn } from '@/lib/utils';
 
 interface RateCardProps {
@@ -9,8 +12,8 @@ interface RateCardProps {
   change?: number;
   changePercent?: number;
   subtitle?: string;
-  borderColor?: string;
-  titleColor?: string;
+  tooltip?: string;
+  className?: string;
 }
 
 export function RateCard({
@@ -20,28 +23,33 @@ export function RateCard({
   change,
   changePercent,
   subtitle,
-  borderColor = 'border-gray-200',
-  titleColor = 'text-gray-700'
+  tooltip,
+  className = '',
 }: RateCardProps) {
-  const isNegative = change !== undefined && change > 0;
   const showChange = change !== undefined && changePercent !== undefined;
 
   return (
-    <Card className={cn('shadow-lg hover:shadow-xl transition-shadow duration-300', borderColor, 'border-2')}>
-      <CardHeader>
-        <CardTitle className={cn('text-lg font-semibold', titleColor)}>{title}</CardTitle>
+    <Card className={cn('border-border hover:shadow-lg transition-all duration-300 hover:scale-[1.02]', className)}>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+          {title}
+          {tooltip && <InfoTooltip content={tooltip} />}
+        </CardTitle>
+        <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center">
+          <Banknote className="h-4 w-4 text-muted-foreground" />
+        </div>
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
           <div className="flex items-baseline gap-2">
-            <span className="text-4xl font-bold text-gray-800">{rate.toFixed(2)}</span>
-            <span className="text-lg text-gray-500">{currency}</span>
+            <span className="text-3xl font-bold text-foreground tracking-tight">{rate.toFixed(2)}</span>
+            <span className="text-lg text-muted-foreground font-medium">{currency}</span>
           </div>
-          {subtitle && <p className="text-sm text-gray-500">{subtitle}</p>}
+          {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
           {showChange && (
-            <div className={cn('flex items-center gap-1 text-sm font-medium', isNegative ? 'text-red-600' : 'text-green-600')}>
-              {isNegative ? <ArrowDownIcon className="h-4 w-4" /> : <ArrowUpIcon className="h-4 w-4" />}
-              <span>{isNegative ? '+' : '-'}{Math.abs(changePercent!).toFixed(2)}%</span>
+            <div className="flex items-center gap-2 pt-1">
+              <TrendIndicator value={changePercent!} />
+              <span className="text-xs text-muted-foreground">24h</span>
             </div>
           )}
         </div>

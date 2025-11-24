@@ -1,4 +1,6 @@
+import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { InfoTooltip } from './InfoTooltip';
 import { cn } from '@/lib/utils';
 import { LucideIcon } from 'lucide-react';
 
@@ -7,7 +9,9 @@ interface EconomicIndicatorCardProps {
   value: string;
   subtitle?: string;
   icon?: LucideIcon;
-  valueColor?: string;
+  tooltip?: string;
+  trend?: React.ReactNode;
+  className?: string;
 }
 
 export function EconomicIndicatorCard({
@@ -15,20 +19,30 @@ export function EconomicIndicatorCard({
   value,
   subtitle,
   icon: Icon,
-  valueColor = 'text-gray-800'
+  tooltip,
+  trend,
+  className = '',
 }: EconomicIndicatorCardProps) {
   return (
-    <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-      <CardHeader>
-        <CardTitle className="text-lg font-semibold text-gray-700 flex items-center gap-2">
-          {Icon && <Icon className="h-5 w-5" />}
+    <Card className={cn('border-border hover:shadow-lg transition-shadow duration-300', className)}>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
           {title}
+          {tooltip && <InfoTooltip content={tooltip} />}
         </CardTitle>
+        {Icon && (
+          <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center">
+            <Icon className="h-4 w-4 text-muted-foreground" />
+          </div>
+        )}
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
-          <div className={cn('text-4xl font-bold', valueColor)}>{value}</div>
-          {subtitle && <p className="text-sm text-gray-500">{subtitle}</p>}
+          <div className="flex items-baseline justify-between">
+            <div className="text-2xl font-bold text-foreground">{value}</div>
+            {trend && <div className="ml-2">{trend}</div>}
+          </div>
+          {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
         </div>
       </CardContent>
     </Card>
